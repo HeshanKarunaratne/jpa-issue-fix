@@ -1,5 +1,6 @@
 package com.example.jpa_issue_fix.entity;
 
+import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -25,8 +26,9 @@ public class Author {
 
     @OneToMany(
             mappedBy = "author",
-            fetch = FetchType.LAZY,
+            orphanRemoval = true,
             cascade = CascadeType.ALL
     )
+    @JsonManagedReference
     private List<Book> books = new ArrayList<>();
 }

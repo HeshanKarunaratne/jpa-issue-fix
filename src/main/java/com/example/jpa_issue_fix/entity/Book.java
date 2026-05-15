@@ -1,10 +1,8 @@
 package com.example.jpa_issue_fix.entity;
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
 import jakarta.persistence.*;
 import lombok.*;
-
-import java.util.ArrayList;
-import java.util.List;
 
 /**
  * @author Heshan Karunaratne
@@ -23,13 +21,9 @@ public class Book {
 
     private String title;
 
-    @ManyToOne(fetch = FetchType.LAZY)
+    @ManyToOne
+    @JoinColumn(name = "author_id")
+    @JsonBackReference
     private Author author;
 
-    @OneToMany(
-            mappedBy = "book",
-            fetch = FetchType.LAZY,
-            cascade = CascadeType.ALL
-    )
-    private List<Review> reviews = new ArrayList<>();
 }

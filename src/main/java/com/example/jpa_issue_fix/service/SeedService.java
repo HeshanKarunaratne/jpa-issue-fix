@@ -2,7 +2,6 @@ package com.example.jpa_issue_fix.service;
 
 import com.example.jpa_issue_fix.entity.Author;
 import com.example.jpa_issue_fix.entity.Book;
-import com.example.jpa_issue_fix.entity.Review;
 import com.example.jpa_issue_fix.repository.AuthorRepository;
 import jakarta.annotation.PostConstruct;
 import lombok.RequiredArgsConstructor;
@@ -43,20 +42,7 @@ public class SeedService {
                         .title("Book " + j)
                         .author(author)
                         .build();
-
-                List<Review> reviews = new ArrayList<>();
-
-                for (int k = 1; k <= 10; k++) {
-
-                    Review review = Review.builder()
-                            .comment("Review " + k)
-                            .book(book)
-                            .build();
-
-                    reviews.add(review);
-                }
-
-                book.setReviews(reviews);
+                
                 books.add(book);
             }
 
