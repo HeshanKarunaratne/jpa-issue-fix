@@ -21,8 +21,14 @@ public class NPlusOneFixedService {
     public List<Author> triggerNPlusOne() {
         statistics.clear();
         long start = System.currentTimeMillis();
-        List<Author> authors = authorRepository.findAllWithBooks();
+
+        // EntityGraph Solution
+        List<Author> authors1 = authorRepository.findAll();
+
+        // JOIN FETCH Solution
+        List<Author> authors2 = authorRepository.findAllWithBooks();
+
         System.out.println("Queries: " + statistics.getPrepareStatementCount() + " Execution time: " + (System.currentTimeMillis() - start) + " ms");
-        return authors;
+        return authors1;
     }
 }
